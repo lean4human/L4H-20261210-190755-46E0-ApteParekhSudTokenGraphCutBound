@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-190755-46E0-ApteParekhSudTokenGraphCutBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple undirected graph on $n$ vertices with unit edge weights. The vertices of the $k$-token graph $F_k(G)$ are the $k$-element subsets of $V(G)$. Two subsets are adjacent exactly when one can be obtained from the other by moving a token along an edge of $G$ to an unoccupied vertex.\n\nLet $C(G)$ be the maximum, over all $S\\subseteq V(G)$, of the number of edges with one endpoint in $S$ and the other in $V(G)\\setminus S$. Let $M_k(G)$ be the maximum size of a matching of $G$ having at most $k$ edges. Write $A(F_k(G))$ for the real adjacency matrix of the token graph and $\\lambda_{\\min}$ for its least eigenvalue.\n\nDoes the following inequality hold for every such $G$ and every integer $k$ with $1\\le k\\le\\lfloor n/2\\rfloor$?\n\n$$\\lambda_{\\min}(A(F_k(G)))\\ \\ge\\ -\\frac{C(G)+M_k(G)}{2}.$$",
+          "title": "Apte–Parekh–Sud Conjecture 7 on the Token Graph Cut Bound (Unit Edge Weights)",
+          "value": "The bound would control the least adjacency eigenvalue of a token graph using two combinatorial quantities of the original graph. In the paper it would yield an upper bound on the maximum energy of the XY Hamiltonian."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有 $n$ 个顶点的有限无向简单图，每条边的权重均为 $1$。其 $k$ 代币图 $F_k(G)$ 的顶点为 $V(G)$ 的所有 $k$ 元子集。两个子集相邻，当且仅当从其中一个沿 $G$ 的一条边将一枚代币移到未占用的顶点即可得到另一个。\n\n对每个 $S\\subseteq V(G)$，数出一端在 $S$、另一端在 $V(G)\\setminus S$ 的边。记 $C(G)$ 为这个边数的最大值，$M_k(G)$ 为 $G$ 中至多含 $k$ 条边的匹配所能达到的最大边数。记 $A(F_k(G))$ 为代币图的实邻接矩阵，$\\lambda_{\\min}$ 为其最小特征值。\n\n对每个这样的 $G$ 及每个满足 $1\\le k\\le\\lfloor n/2\\rfloor$ 的整数 $k$，下式是否成立？\n\n$$\\lambda_{\\min}(A(F_k(G)))\\ \\ge\\ -\\frac{C(G)+M_k(G)}{2}.$$",
+          "title": "单位边权代币图的最大割界（Apte、Parekh 与 Sud 猜想 7）",
+          "value": "该界尝试用原图的最大割与受限匹配控制代币图邻接矩阵的最小特征值。论文由此导出 XY 哈密顿量最大能量的一个条件上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anuj Apte",
+          "Ojas Parekh",
+          "James Sud"
+        ],
+        "locator": "Appendix D.2, Conjecture 7, printed and PDF p. 39. Section 2.1, pp. 8–9, defines the cut and matching weights and the token graph.",
+        "path": "README.md",
+        "prior_credit": "Apte, Parekh and Sud stated the bound as Conjecture 7 for positive-weight simple graphs. TrureTuring formalized a counterexample for a unit-weight blow-up of the five-cycle with 200 vertices and 100 tokens in D5.S3.Combinatorics.Graph.TokenGraph.CutBoundRefutation.result at 5f1bb01d92f79c036c93b564d2a7931573620ef4. The same example refutes the full conjecture because unit weights are positive.",
+        "revision": "aa2ceb5440271efd1abda8750ebf2ea81e693f47",
+        "sha256": "b1c2b013ec014d808195903d4ef78e89c2c8b2a3503a186d9296bb9071961e43"
+      },
+      "state": "preparing",
+      "target_digest": "9e086617ec2c0c39c14be871ccc9fb08d52d303158f955a4e8fc04a053e1e7b8"
+    }
+  }
 }
