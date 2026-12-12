@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For an edgeless graph the positivity test has no edges to check. Orders zero and one have no token count satisfying both bounds.",
+      "clause": "positive-weight-graphs",
+      "conclusion": "Each positive real weight assignment and each admissible token count give an instance of the asserted spectral lower bound.",
+      "definitions": "Fin n gives the labels of an arbitrary finite vertex set up to relabeling. SimpleGraph supplies symmetric adjacency without loops.",
+      "dependencies": "The finite vertex type, unordered edge type and graph are supplied by Mathlib. Classical decidability is available for adjacency on every such graph.",
+      "hypotheses": "The positivity premise applies to every unordered edge in the graph. Every paper weight defined on the edge set extends to the total function on unordered pairs. The target only reads weights of original edges.",
+      "nonvacuity": "A graph on two vertices with a single edge of weight two satisfies the graph assumptions and admits one token.",
+      "quantifiers": "The proposition ranges over every finite order, every simple graph of that order, and every real weight assignment to original edges.",
+      "scope_and_credit": "Page 8 gives the graph convention for the universal conjecture posed by Anuj Apte, Ojas Parekh and James Sud on page 39.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A configuration paired with itself has empty differences. Changes involving multiple departures fail the singleton equality.",
+      "clause": "token-configurations-and-moves",
+      "conclusion": "The true branch of the matrix entry covers exactly one legal token move, which is the symmetric difference criterion of Definition 1.",
+      "definitions": "The singleton differences specify one departed vertex and one destination. The latter was unoccupied, and the original graph must join the two vertices.",
+      "dependencies": "Set.powersetCard supplies the fixed-cardinality configurations. The actual matrix definition implements the move condition directly.",
+      "hypotheses": "Both configurations have the same fixed size. The existential adjacency test uses a genuine edge of the original simple graph.",
+      "nonvacuity": "With one token, configurations at either end of an original edge are adjacent. The admissible upper bound also ensures the configuration type is inhabited.",
+      "quantifiers": "The rows and columns both range over all subsets of the original vertex set having the prescribed token count.",
+      "scope_and_credit": "Definition 1 on page 9 specifies the unordered configurations and the move rule used by Conjecture 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reversing a move exchanges its two uniquely determined endpoints and preserves their unordered pair. Diagonal entries are zero.",
+      "clause": "inherited-adjacency-weights",
+      "conclusion": "Each admissible move receives exactly the original edge weight, and all other entries of the matrix are zero.",
+      "definitions": "The two singleton differences fix the endpoints uniquely. Matrix.of uses their unordered original edge to look up the inherited weight.",
+      "dependencies": "Classical choice provides the endpoint witnesses. Uniqueness of the differences and equality of swapped unordered pairs make the chosen entry independent of those witnesses.",
+      "hypotheses": "The edge test limits the true branch to edges with strictly positive weight under the original graph hypothesis.",
+      "nonvacuity": "In the single-token layer, a positive original edge supplies the same positive real entry in both off-diagonal positions.",
+      "quantifiers": "The weighted adjacency definition gives a real entry for each ordered pair of token configurations at the chosen layer.",
+      "scope_and_credit": "Page 9 specifies inherited weights in Definition 1. Arbitrary positive weights are part of the scope of the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset and the full subset have zero cut weight. Complementary subsets give equal weights.",
+      "clause": "maximum-cut-weight",
+      "conclusion": "The supremum of the nonempty finite family of cut weights is attained and equals the maximum cut weight.",
+      "definitions": "The crossing predicate compares the two endpoint membership propositions. It is true when exactly one endpoint is in the cut subset.",
+      "dependencies": "The cut definition depends on the unordered edge finset, the symmetric crossing predicate and the real supremum of a nonempty finite family.",
+      "hypotheses": "The candidate edges are drawn from the original edge finset. Each crossing edge contributes its actual real weight once.",
+      "nonvacuity": "The empty subset provides a candidate for every graph, including a graph with no edges.",
+      "quantifiers": "The maximum is taken over every subset of the finite vertex set. The sum for a given subset ranges over all crossing original edges.",
+      "scope_and_credit": "Page 8 defines the crossing sum and its maximum as the quantity that appears in Conjecture 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty matching gives weight zero. In an edgeless graph it is the only candidate.",
+      "clause": "bounded-matching-weight",
+      "conclusion": "The finite supremum of sums of real edge weights is attained and is the maximum matching weight with the required cap.",
+      "definitions": "The pairwise disjointness of the endpoint sets gives the matching condition. The cardinality filter permits every matching with at most the token count in edges.",
+      "dependencies": "The edge finset powerset, disjointness of unordered edge endpoint sets and the nonempty real supremum realize the matching maximum.",
+      "hypotheses": "Every candidate uses original edges. The cap permits smaller matchings even in a graph where the token count cannot be attained by a matching.",
+      "nonvacuity": "The empty matching keeps the candidate family nonempty for every token count and original graph.",
+      "quantifiers": "The candidate family ranges over all subsets of original edges satisfying both the matching condition and the edge-count cap.",
+      "scope_and_credit": "Page 8 defines this matching weight with the given cap. The unrestricted matching in the paper’s conditional corollary is a separate quantity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zero defaults of the total eigenvalue definition are unreachable on admissible inputs. A nonempty zero matrix has actual least eigenvalue zero.",
+      "clause": "least-adjacency-eigenvalue",
+      "conclusion": "The target uses the genuine least eigenvalue of the weighted adjacency matrix for every graph and token count in the conjecture.",
+      "definitions": "For a nonempty Hermitian matrix the infimum of the indexed eigenvalues is the least eigenvalue of that matrix.",
+      "dependencies": "Mathlib supplies the eigenvalues of a Hermitian matrix. The move rule and the token bounds justify using the nonempty Hermitian branch.",
+      "hypotheses": "Swapping configurations reverses the unique move and preserves its unordered edge weight. This makes the matrix real symmetric. The token bounds ensure a nonempty configuration type.",
+      "nonvacuity": "Any admissible token count is at most the vertex count. Choosing that many labels exhibits a configuration even when the original graph has no edges.",
+      "quantifiers": "The infimum ranges over every index of the finite real eigenvalue family of the token adjacency matrix.",
+      "scope_and_credit": "The paper introduces its adjacency matrix and least eigenvalue notation on page 9 and applies them to weighted token graphs on page 39.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Orders zero and one have no qualifying token count. At even order the middle layer is included, and at odd order the greatest integer below half is included.",
+      "clause": "inclusive-token-range",
+      "conclusion": "The implication covers exactly the integer token counts in the explicit statement of Conjecture 7.",
+      "definitions": "Natural-number division by two is the integer floor of half the graph order.",
+      "dependencies": "The Lean antecedents use natural-number arithmetic. The paper also records the isomorphism obtained by taking complementary token configurations.",
+      "hypotheses": "Both ends of the range are included. The count starts at one and may attain the integer floor of half the original order.",
+      "nonvacuity": "Every order of at least two admits one token, and the upper bound ensures that there is always a configuration of the required size.",
+      "quantifiers": "The natural token count is universally quantified along with the order, original graph and weight assignment.",
+      "scope_and_credit": "Page 39 states this inclusive range directly. The comment after Definition 1 on page 9 explains the choice of half the layers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak comparison allows equality. An edgeless graph has both maximum weights and the least token adjacency eigenvalue equal to zero at every admissible layer.",
+      "clause": "spectral-lower-bound",
+      "conclusion": "Lean writes the real lower bound to the left of a weak less-than-or-equal comparison. That is the same as writing the least eigenvalue to the left of the paper’s greater-than-or-equal symbol.",
+      "definitions": "The lower bound is the negative of one half of the sum of the maximum cut weight and the capped maximum matching weight.",
+      "dependencies": "Both weight maxima, the real weighted adjacency matrix and the least eigenvalue are taken from the frozen definitions. The divisor here is real.",
+      "hypotheses": "The graph is simple and undirected, every original edge is positively weighted, and the token count is in the stated inclusive interval.",
+      "nonvacuity": "For two vertices with one edge of weight two and one token, the adjacency eigenvalues are two and minus two, and the asserted bound is attained.",
+      "quantifiers": "The comparison is asserted for every graph and weight assignment in the paper and for every token count in the stated interval.",
+      "scope_and_credit": "Apte, Parekh and Sud posed this bound in Conjecture 7. TrureTuring supplied the unit-weight falsifier. Corollary 12 in the source uses the conjecture conditionally.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "09862b9eb3439e5e14aa1a855a1731b599e889aee0519841170774d046328eec",
+  "repository": "lean4human/L4H-20261210-190755-46E0-ApteParekhSudTokenGraphCutBound",
+  "reviewer_operation": "site-review-tlSSB4RFx3V2eWZiTTASylGwa33FVUUeoFZklDcF6T8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Two, subsection on graph theory, provides the graph and weight domains, the cut and matching maxima, the admissible configurations, the move and weight rules, and the least eigenvalue notation. Appendix D, subsection on upper bounds based on maximum cut, supplies the universal graph and token quantifiers and the spectral comparison. Each obligation is accounted for by a continuous manuscript excerpt and the frozen Lean fragment that implements it. The original authors’ XY consequence depends on the conjecture, and the later unit-weight counterexample is credited independently.",
+  "source_digest": "b11bf84b57038a15c07d959543761a8795812dc05fccec0bcba720ec5c678795",
+  "target_id": "proposition"
+}
