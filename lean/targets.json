@@ -15,7 +15,7 @@
       "reading": {
         "en": {
           "statement": "Let $G=(V,E,w)$ be a finite simple undirected graph on $n$ vertices with positive real edge weights $w\\colon E\\to\\mathbb{R}_{>0}$. The vertices of the $k$-token graph $F_k(G)$ are the $k$-element subsets of $V$. Two subsets are adjacent exactly when one can be obtained from the other by moving a token along an edge of $G$ to an unoccupied vertex. Each token edge inherits the weight of the original edge used in that move.\n\nLet $C(G)$ be the maximum, over all $S\\subseteq V$, of the total weight of the edges with one endpoint in $S$ and the other in $V\\setminus S$. Let $M_k(G)$ be the maximum total weight of a matching of $G$ with at most $k$ edges. Write $A(F_k(G))$ for the real weighted adjacency matrix, with inherited weights on adjacent pairs and zeros elsewhere, and write $\\lambda_{\\min}(A(F_k(G)))$ for its least eigenvalue.\n\nDoes the following inequality hold for every such $G$ and every integer $k$ with $1\\le k\\le\\lfloor n/2\\rfloor$?\n\n$$\\lambda_{\\min}(A(F_k(G)))\\ge -\\frac{C(G)+M_k(G)}{2}.$$",
-          "title": "Apte–Parekh–Sud Conjecture 7 on the Token Graph Cut Bound (Unit Edge Weights)",
+          "title": "Apte–Parekh–Sud Conjecture 7 on the Weighted Token Graph Cut Bound",
           "value": "The conjecture proposes a combinatorial lower bound on the least weighted adjacency eigenvalue of a token graph using the maximum cut weight and the maximum matching weight under an edge-count cap. Corollary 12 in the paper derives a conditional upper bound on the maximum energy of the XY Hamiltonian."
         },
         "zh": {
@@ -30,11 +30,11 @@
           "Ojas Parekh",
           "James Sud"
         ],
-        "locator": "arXiv:2506.03441v2, Appendix D.2, Conjecture 7, printed and PDF p. 39. Section 2.1, printed and PDF p. 8, defines the positive-weight graph, cut weight and matching weight. Definition 1 and the spectral notation on p. 9 specify the weighted token graph and least adjacency eigenvalue.",
+        "locator": "Appendix D, in the subsection on upper bounds based on maximum cut, Conjecture 7 on page 39 of both the printed paper and the PDF. Page 8 defines the cut and matching weights for positive edge weights. Page 9 gives the spectral notation and Definition 1 of the weighted token graph.",
         "path": "README.md",
-        "prior_credit": "Anuj Apte, Ojas Parekh, and James Sud posed the conjecture for arbitrary positive real edge weights. TrureTuring records a formal refutation of its unit-weight specialization at revision 5f1bb01d92f79c036c93b564d2a7931573620ef4. The witness uses a five-cycle blow-up with 200 vertices and 100 tokens. Unit weights are positive, so the same witness refutes the full conjecture.",
-        "revision": "abb4580d0aef7db5ce89c8718f7811bc37ffb7b0",
-        "sha256": "6bfa27c4c12714a5cfef131be4e180d57738d343a7893ecfbffa395a0d67f44d"
+        "prior_credit": "Anuj Apte, Ojas Parekh, and James Sud posed Conjecture 7 for arbitrary positive real edge weights. TrureTuring formalized a counterexample with unit edge weights in lines 966 through 972 at revision 5f1bb01d92f79c036c93b564d2a7931573620ef4. The witness is a five-cycle blow-up on 200 vertices with 100 tokens. At unit edge weights the two weight maxima count edges and the weighted token adjacency matrix is the ordinary adjacency matrix. This witness refutes the full conjecture.",
+        "revision": "f85c419b4636b90815d64f7de5098c2badd03950",
+        "sha256": "b11bf84b57038a15c07d959543761a8795812dc05fccec0bcba720ec5c678795"
       },
       "state": "preparing",
       "target_digest": "92bf1e029c92a62f2ec3a0c5af4f03f1a67c4bf7348849778d6c40febf08722a"
