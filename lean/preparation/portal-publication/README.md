@@ -6,7 +6,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Title
 
-    Apte–Parekh–Sud Conjecture 7 on the Token Graph Cut Bound (Unit Edge Weights)
+    Apte–Parekh–Sud Conjecture 7 on the Weighted Token Graph Cut Bound
 
 ## Original statement
 
@@ -20,7 +20,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source or original work
 
-    Anuj Apte, Ojas Parekh, and James Sud, Conjectured Bounds for 2-Local Hamiltonians via Token Graphs, arXiv:2506.03441v2 (27 May 2026). Appendix D.2, Conjecture 7, printed and PDF p. 39. Section 2.1, pp. 8–9, specifies positive edge weights and defines the maximum cut weight, the constrained maximum matching weight, and the weighted token graph.
+    Anuj Apte, Ojas Parekh, and James Sud, Conjectured Bounds for 2-Local Hamiltonians via Token Graphs, arXiv:2506.03441v2 (27 May 2026). Appendix D, in the subsection on upper bounds based on maximum cut, Conjecture 7 on page 39 of both the printed paper and the PDF. The graph theory subsection of Section Two, on pages 8 and 9, defines positive edge weights, maximum cut weight, maximum matching weight with an edge limit, and weighted token graphs.
 
 ## Definitions and assumptions
 
@@ -30,11 +30,11 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 Authors: Anuj Apte, Ojas Parekh, James Sud
 
-Location: arXiv:2506.03441v2, Appendix D.2, Conjecture 7, printed and PDF p. 39. Section 2.1, printed and PDF p. 8, defines the positive-weight graph, cut weight and matching weight. Definition 1 and the spectral notation on p. 9 specify the weighted token graph and least adjacency eigenvalue.
+Location: Appendix D, in the subsection on upper bounds based on maximum cut, Conjecture 7 on page 39 of both the printed paper and the PDF. Page 8 defines the cut and matching weights for positive edge weights. Page 9 gives the spectral notation and Definition 1 of the weighted token graph.
 
-Anuj Apte, Ojas Parekh, and James Sud posed the conjecture for arbitrary positive real edge weights. TrureTuring records a formal refutation of its unit-weight specialization at revision 5f1bb01d92f79c036c93b564d2a7931573620ef4. The witness uses a five-cycle blow-up with 200 vertices and 100 tokens. Unit weights are positive, so the same witness refutes the full conjecture.
+Anuj Apte, Ojas Parekh, and James Sud posed Conjecture 7 for arbitrary positive real edge weights. TrureTuring formalized a counterexample with unit edge weights in lines 966 through 972 at revision 5f1bb01d92f79c036c93b564d2a7931573620ef4. The witness is a five-cycle blow-up on 200 vertices with 100 tokens. At unit edge weights the two weight maxima count edges and the weighted token adjacency matrix is the ordinary adjacency matrix. This witness refutes the full conjecture.
 
-Previous manuscript commit: `aa2ceb5440271efd1abda8750ebf2ea81e693f47`
+Previous manuscript commit: `abb4580d0aef7db5ce89c8718f7811bc37ffb7b0`
 
 ## 中文题面
 
@@ -52,7 +52,7 @@ $G=(V,E,w)$ 是有限无向简单图，$n=|V|$，每条边 $e\in E$ 的权重均
 
 ## 中文来源说明
 
-Anuj Apte、Ojas Parekh 与 James Sud，《Conjectured Bounds for 2-Local Hamiltonians via Token Graphs》，arXiv:2506.03441v2（2026 年 5 月 27 日）。附录 D.2 猜想 7，印刷及 PDF 第 39 页。第 2.1 节第 8–9 页规定正边权，并定义最大割权重、限制边数的最大匹配权重以及加权代币图。
+Anuj Apte、Ojas Parekh 与 James Sud，《Conjectured Bounds for 2-Local Hamiltonians via Token Graphs》，arXiv:2506.03441v2（2026 年 5 月 27 日）。附录 D 第二小节“基于最大割的上界”，猜想 7，印刷页和 PDF 均为第 39 页。第二节第一小节“图论”第 8 至 9 页定义正边权、最大割权重、限制边数的最大匹配权重以及加权代币图。
 
 ## Mathematical value
 
