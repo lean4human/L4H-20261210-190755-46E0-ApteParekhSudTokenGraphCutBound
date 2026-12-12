@@ -24,6 +24,30 @@
           "value": "猜想试图用最大割权重和限制边数后的最大匹配权重，给出加权代币图邻接矩阵最小特征值的组合下界。原论文的推论 12 据此推导了 XY 哈密顿量最大能量的条件上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Orders zero and one admit no layer, an even order includes its middle layer, and an odd order uses the floor. Empty cuts and matchings are permitted. Edgeless graphs have zero weight maxima and a zero matrix. Real symmetry and nonempty indices ensure the least-eigenvalue defaults are unused.",
+        "correspondence": {
+          "conclusion": "The Lean target orders the negative real half-sum of maximum cut and capped matching weights below or equal to the least eigenvalue of the real weighted token adjacency matrix.",
+          "correspondence": "Any finite original graph can be relabeled by its order. Extending its edge weights to all unordered pairs preserves the matrix and both maxima, as each weight evaluation is on a genuine edge.",
+          "definitions": "Pages 8 and 9 define the graph, cut weight, capped matching weight, weighted token graph and spectral notation. The target implements them with unordered original edges and fixed-cardinality token configurations.",
+          "hypotheses": "The graph is finite, simple and undirected. Each original edge has a strictly positive real weight. The integer token count ranges from one to the floor of half the vertex count inclusive.",
+          "reviewer": "site-review-tlSSB4RFx3V2eWZiTTASylGwa33FVUUeoFZklDcF6T8",
+          "scope": "The target states the complete question posed by Apte, Parekh and Sud on page 39. TrureTuring’s counterexample is prior-solution evidence. The conditional XY consequence in the paper lies outside the proposition being registered.",
+          "source_statement": "Conjecture 7 on page 39 of the pinned preprint asks for the least weighted token adjacency eigenvalue to be at least minus half the sum of the two specified maxima for every graph and every permitted token count."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its graph constructions locally. It uses finite sums and extrema, unordered pairs and real Hermitian eigenvalues. The cited upstream theorem is prior-solution evidence and is independent of these target imports.",
+        "domains": "Finite simple graphs become graphs on finite labels with decidable adjacency. Weights are real, the layer is a natural number, cuts are vertex subsets, and matchings are edge subsets with pairwise disjoint endpoints.",
+        "evidence": {
+          "audit_sha256": "38eadfb71a0a40a64419c1f637a90b1c6012a09287f3e59895a093084af79241",
+          "owner_pull_request": 1,
+          "proposal_sha256": "09862b9eb3439e5e14aa1a855a1731b599e889aee0519841170774d046328eec"
+        },
+        "nonvacuity": "A two-vertex graph with a positively weighted edge at its single-token layer gives an admissible input. Every admitted layer has configurations and each optimization has an empty candidate.",
+        "preparer": "site-publication-f85c419b4636b90815d64f7de5098c2badd03950",
+        "reviewer": "site-review-tlSSB4RFx3V2eWZiTTASylGwa33FVUUeoFZklDcF6T8",
+        "source_sha256": "b11bf84b57038a15c07d959543761a8795812dc05fccec0bcba720ec5c678795",
+        "target_digest": "92bf1e029c92a62f2ec3a0c5af4f03f1a67c4bf7348849778d6c40febf08722a"
+      },
       "source": {
         "authors": [
           "Anuj Apte",
@@ -36,7 +60,7 @@
         "revision": "f85c419b4636b90815d64f7de5098c2badd03950",
         "sha256": "b11bf84b57038a15c07d959543761a8795812dc05fccec0bcba720ec5c678795"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "92bf1e029c92a62f2ec3a0c5af4f03f1a67c4bf7348849778d6c40febf08722a"
     }
   }
